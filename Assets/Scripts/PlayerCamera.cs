@@ -20,7 +20,6 @@ public class PlayerCamera : MonoBehaviour
     {
         float mouseX = Input.GetAxisRaw("Mouse X") * Time.deltaTime * Xsensitivity;
         float mouseY = Input.GetAxisRaw("Mouse Y") * Time.deltaTime * Ysensitivity;
-        Debug.Log(mouseX);
 
         yRotation += mouseX;
 
