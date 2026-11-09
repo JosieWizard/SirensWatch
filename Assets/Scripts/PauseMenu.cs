@@ -9,8 +9,9 @@ public class PauseMenu : MonoBehaviour
         {
             Debug.Log("i hit da pause button");
             container.SetActive(true);
-            Time.timeScale = 0;
             Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            Time.timeScale = 0;
         }
     }
 
@@ -20,6 +21,7 @@ public class PauseMenu : MonoBehaviour
         container.SetActive(false);
         Time.timeScale = 1;
         Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     public void QuitButton()
