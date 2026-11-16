@@ -21,6 +21,11 @@ public class InventoryManager : MonoBehaviour
         {
             AddItem(coffeeCup);
         }
+
+        if(Input.GetKeyDown(KeyCode.Q))
+        {
+            RemoveItems();
+        }
     }
 
     public void AddItem(ItemSO itemToAdd)
@@ -34,7 +39,19 @@ public class InventoryManager : MonoBehaviour
                 return;
             }
         }
-
         Debug.Log("Inventory is full");
+    }
+
+    public void RemoveItems()
+    {
+        foreach(Slot slot in hotbarSlots)
+        {
+            if(slot.HasItem())
+            {
+                Debug.Log("kills it");
+                slot.Remove();
+            }
+        }
+        Debug.Log("Inventory Cleared");
     }
 }
