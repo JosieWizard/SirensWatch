@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class PlayerCamera : MonoBehaviour
 {
+    public static PlayerCamera Instance;
+
     public float Xsensitivity;
     public float Ysensitivity;
 
@@ -9,6 +11,11 @@ public class PlayerCamera : MonoBehaviour
 
     float xRotation;
     float yRotation;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
 
     private void Start()
     {
