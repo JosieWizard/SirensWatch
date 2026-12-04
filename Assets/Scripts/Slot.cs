@@ -9,6 +9,7 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     public bool hovering;
 
     private ItemSO heldItem;
+    private GameObject heldObject;
 
     private Image iconImage;
 
@@ -22,11 +23,21 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         return heldItem;
     }
 
+    public GameObject GetObject()
+    {
+        return heldObject;
+    }
+
     public void SetItem(ItemSO item)
     {
         heldItem = item;
 
         UpdateSlot();
+    }
+
+    public void SetObject(GameObject gameObj)
+    {
+        heldObject = gameObj;
     }
 
     public void UpdateSlot()

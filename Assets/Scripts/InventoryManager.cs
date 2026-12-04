@@ -38,18 +38,18 @@ public class InventoryManager : MonoBehaviour
 
     }
 
-    public void AddItem(ItemSO itemToAdd)
+    public void AddItem(ItemSO itemToAdd, GameObject objectToAdd)
     {
         foreach(Slot slot in hotbarSlots)
         {
             if(!slot.HasItem())
             {
-                Debug.Log("hey i can add an item!");
                 slot.SetItem(itemToAdd);
+                slot.SetObject(objectToAdd);
                 return;
             }
         }
-        Debug.Log("Inventory is full");
+
     }
 
     public void RemoveItems()
@@ -58,11 +58,9 @@ public class InventoryManager : MonoBehaviour
         {
             if(slot.HasItem())
             {
-                Debug.Log("kills it");
                 slot.Remove();
             }
         }
-        Debug.Log("Inventory Cleared");
     }
 
     private void Pickup()
@@ -72,8 +70,8 @@ public class InventoryManager : MonoBehaviour
             Item item = lookedAtRenderer.GetComponent<Item>();
             if(item != null)
             {
-                AddItem(item.item);
-                Destroy(item.gameObject);
+                AddItem(item.item, item.gameObject);
+                item.gameObject.SetActive(false);
                 EquipHandItem();
             }
         }
@@ -139,11 +137,16 @@ public class InventoryManager : MonoBehaviour
         if(!equippedSlot.HasItem()) return;
 
         ItemSO itemSO = equippedSlot.GetItem();
-        GameObject prefab = itemSO.itemPrefab;
+        //GameObject prefab = itemSO.itemPrefab;
+
+        GameObject prefab = equippedSlot.GetObject();
 
         if(prefab == null) return;
 
-        GameObject dropped = Instantiate(prefab, Camera.main.transform.position + Camera.main.transform.forward, Quaternion.identity);
+        prefab.transform.position = Camera.main.transform.position + Camera.main.transform.forward;
+        prefab.transform.rotation = Quaternion.identity;
+        prefab.SetActive(true);
+        GameObject dropped = prefab;
 
         Item item = dropped.GetComponent<Item>();
         item.item = itemSO;
@@ -166,5 +169,19 @@ public class InventoryManager : MonoBehaviour
         currentHandItem = Instantiate(item.handItemPrefab, hand);
         currentHandItem.transform.localPosition = Vector3.zero;
         currentHandItem.transform.localRotation = Quaternion.identity;
+    }
+
+    public ItemSO getHeldItem()
+    {
+        Slot equippedSlot = hotbarSlots[equippedHotbarIndex];
+        ItemSO itemSO = equippedSlot.GetItem();
+        return itemSO;
+    }
+
+    public GameObject getHeldObject()
+    {
+        Slot equippedSlot = hotbarSlots[equippedHotbarIndex];
+        GameObject gameObj = equippedSlot.GetObject();
+        return gameObj;
     }
 }

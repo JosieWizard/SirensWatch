@@ -87,6 +87,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8b63933dd31a4b34f89e050785c9bc47, type: 3}
       insertIndex: -1
       addedObject: {fileID: -945938413283795808}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8b63933dd31a4b34f89e050785c9bc47, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6337319218120002146}
   m_SourcePrefab: {fileID: 100100000, guid: 8b63933dd31a4b34f89e050785c9bc47, type: 3}
 --- !u!1 &9001981507138269403 stripped
 GameObject:
@@ -212,3 +215,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9001981507138269403}
   m_Mesh: {fileID: -2432090755550338912, guid: 8b63933dd31a4b34f89e050785c9bc47, type: 3}
+--- !u!114 &6337319218120002146
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9001981507138269403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ad66a6240fcccc4ea28448642e67b50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  ShotTotal: 0
+  MilkScore: 0
+  SyrupTotal: 0
