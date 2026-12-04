@@ -42,7 +42,7 @@ public class MinigameManager : MonoBehaviour
         }
     }
 
-    public void StartEspressoGame()
+    public void StartEspressoGame(EspressoMachine machine)
     {
         if(EspressoGame.activeInHierarchy)
         {
@@ -51,6 +51,7 @@ public class MinigameManager : MonoBehaviour
         } else
         {
             EspressoGame.SetActive(true);
+            EspressoGame.GetComponent<EspressoMinigame>().setMachine(machine);
             LockCamera();
         }
     }

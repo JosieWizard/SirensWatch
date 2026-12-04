@@ -77,6 +77,17 @@ public class InventoryManager : MonoBehaviour
         }
     }
 
+    public void PickupPlacedItem(GameObject gameObject, ItemSO item)
+    {
+        Debug.Log("Adding Object: "+gameObject);
+        Debug.Log("Adding Item: "+item);
+        if(item != null)
+        {
+            AddItem(item, gameObject);
+            EquipHandItem();
+        }
+    }
+
     private void DetectLookedItem()
     {
         if(lookedAtRenderer != null)
@@ -150,6 +161,17 @@ public class InventoryManager : MonoBehaviour
 
         Item item = dropped.GetComponent<Item>();
         item.item = itemSO;
+
+        equippedSlot.ClearSlot();
+
+        EquipHandItem();
+    }
+
+    public void PlaceEquippedItem()
+    {
+        Slot equippedSlot = hotbarSlots[equippedHotbarIndex];
+        
+        if(!equippedSlot.HasItem()) return;
 
         equippedSlot.ClearSlot();
 

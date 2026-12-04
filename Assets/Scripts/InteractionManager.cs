@@ -44,7 +44,8 @@ public class InteractionManager : MonoBehaviour
 
     private void HandleInteraction()
     {
-        if(lookedAtRenderer != null && (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.F)))
+        if(lookedAtRenderer != null && (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.F) 
+        || Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1)))
         {
             currentMachine.PlaceCoffeeCup();
         }

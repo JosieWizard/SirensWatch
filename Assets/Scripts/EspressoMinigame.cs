@@ -3,21 +3,35 @@ using UnityEngine.UI;
 
 public class EspressoMinigame : MonoBehaviour
 {
-    public float onOneShot()
+
+    EspressoMachine espressoMachine;
+
+    public void setMachine(EspressoMachine target)
+    {
+        espressoMachine = target;
+    }
+
+    public void onOneShot()
     {
         Debug.Log("one shot pressed");
-        return 1f;
+        GameObject CoffeeObj = espressoMachine.getEspressoCup();
+        CoffeeCup currCup = CoffeeObj.GetComponent<CoffeeCup>();
+        currCup.ShotTotal += 1f;
     }
 
-    public float onTwoShot()
+    public void onTwoShot()
     {
         Debug.Log("two shot pressed");
-        return 2f;
+        GameObject CoffeeObj = espressoMachine.getEspressoCup();
+        CoffeeCup currCup = CoffeeObj.GetComponent<CoffeeCup>();
+        currCup.ShotTotal += 2f;
     }
 
-    public float onThreeShot()
+    public void onThreeShot()
     {
         Debug.Log("three shot pressed");
-        return 3f;
+        GameObject CoffeeObj = espressoMachine.getEspressoCup();
+        CoffeeCup currCup = CoffeeObj.GetComponent<CoffeeCup>();
+        currCup.ShotTotal += 3f;
     }
 }
