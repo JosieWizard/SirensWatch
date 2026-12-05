@@ -38,6 +38,10 @@ public class EspressoMachine : MonoBehaviour, IInteractable
                 Inventory.PlaceEquippedItem();
                 EspressoCup.SetActive(false);
                 Inventory.PickupPlacedItem(storedEspressoCup, storedEspressoItem);
+
+                storedEspressoCup = null;
+                storedEspressoItem = null;
+
                 return;
             }
         }
@@ -48,6 +52,9 @@ public class EspressoMachine : MonoBehaviour, IInteractable
                 Inventory.PlaceEquippedItem();
                 MilkCup.SetActive(false);
                 Inventory.PickupPlacedItem(storedMilkCup, storedMilkItem);
+
+                Minigames.SteamingGame.GetComponent<SteamingMinigame>().ClearToggles();
+
                 return;
             }
         }
@@ -65,7 +72,7 @@ public class EspressoMachine : MonoBehaviour, IInteractable
                 return;
             }
         }
-        if(!MilkCup.activeInHierarchy && !Minigames.SteamingGame.activeInHierarchy && Inventory.getHeldItem() != null)
+        if(!MilkCup.activeInHierarchy && !Minigames.SteamingGame.activeInHierarchy && Inventory.getHeldItem() != null && Inventory.getHeldObject().GetComponent<CoffeeCup>().MilkScore == 0)
         {
             if(Inventory.getHeldItem() == CoffeeCup && Input.GetMouseButtonDown(1))
             {

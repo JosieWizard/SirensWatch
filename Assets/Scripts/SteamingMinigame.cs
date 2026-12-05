@@ -20,9 +20,6 @@ public class SteamingMinigame : MonoBehaviour
 
     void Awake()
     {
-        CoffeeObj = espressoMachine.getSteamingCup();
-        currCup = CoffeeObj.GetComponent<CoffeeCup>();
-
         foreach (Toggle toggle in toggles)
         {
             Toggle currentToggle = toggle;
@@ -33,6 +30,8 @@ public class SteamingMinigame : MonoBehaviour
 
     void Update()
     {
+        CoffeeObj = espressoMachine.getSteamingCup();
+        currCup = CoffeeObj.GetComponent<CoffeeCup>();
         currentTemp.SetText("Curent Temp: "+currCup.MilkScore);
     }
 
@@ -42,9 +41,18 @@ public class SteamingMinigame : MonoBehaviour
         {
             currCup.MilkScore += thisToggle.GetComponent<SteamingInfo>().amount;
         } 
-        else
+        else if(currCup != null)
         {
             currCup.MilkScore -= thisToggle.GetComponent<SteamingInfo>().amount;
+        }
+    }
+
+    public void ClearToggles()
+    {
+        currCup = null;
+        foreach (Toggle toggle in toggles)
+        {
+            toggle.isOn = false;
         }
     }
 

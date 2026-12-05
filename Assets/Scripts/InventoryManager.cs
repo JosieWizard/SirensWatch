@@ -79,8 +79,6 @@ public class InventoryManager : MonoBehaviour
 
     public void PickupPlacedItem(GameObject gameObject, ItemSO item)
     {
-        Debug.Log("Adding Object: "+gameObject);
-        Debug.Log("Adding Item: "+item);
         if(item != null)
         {
             AddItem(item, gameObject);

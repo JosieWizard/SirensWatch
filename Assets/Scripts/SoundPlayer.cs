@@ -10,10 +10,4 @@ public class SoundPlayer : MonoBehaviour
     {
         audioSource = GetComponent<AudioSource>();
     }
-
-    
-    void Update()
-    {
-        
-    }
 }

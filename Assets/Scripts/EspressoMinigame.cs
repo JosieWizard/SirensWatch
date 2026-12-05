@@ -22,7 +22,6 @@ public class EspressoMinigame : MonoBehaviour
 
     public void onOneShot()
     {
-        Debug.Log("one shot pressed");
         GameObject CoffeeObj = espressoMachine.getEspressoCup();
         CoffeeCup currCup = CoffeeObj.GetComponent<CoffeeCup>();
         currCup.ShotTotal += 1f;
@@ -30,7 +29,6 @@ public class EspressoMinigame : MonoBehaviour
 
     public void onTwoShot()
     {
-        Debug.Log("two shot pressed");
         GameObject CoffeeObj = espressoMachine.getEspressoCup();
         CoffeeCup currCup = CoffeeObj.GetComponent<CoffeeCup>();
         currCup.ShotTotal += 2f;
@@ -38,7 +36,6 @@ public class EspressoMinigame : MonoBehaviour
 
     public void onThreeShot()
     {
-        Debug.Log("three shot pressed");
         GameObject CoffeeObj = espressoMachine.getEspressoCup();
         CoffeeCup currCup = CoffeeObj.GetComponent<CoffeeCup>();
         currCup.ShotTotal += 3f;
