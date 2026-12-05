@@ -7,7 +7,7 @@ public class DontFall : MonoBehaviour
     {
         if(player.transform.position.y <= -30)
         {
-            player.transform.position = new Vector3(0, 0, 0);
+            player.transform.position = new Vector3(0, 5, 0);
         }   
     }
 }

@@ -17,9 +17,7 @@ public class MainMenuManager : MonoBehaviour
     }
     public void OnPlayClicked()
     {
-        //UnityEngine.SceneManagement.SceneManager.LoadScene("Game");
-        audioSource.PlayOneShot(soundEffect);
-        nuhUh.SetActive(true);
+        UnityEngine.SceneManagement.SceneManager.LoadScene("Game");
     }
     public void OnSettingsMenuClicked()
     {

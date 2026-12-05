@@ -52,4 +52,9 @@ public class OrderManager : MonoBehaviour
     {
         return currentOrder;
     }
+
+    public float getCurrentScore()
+    {
+        return currentScore;
+    }
 }

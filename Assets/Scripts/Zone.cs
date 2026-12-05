@@ -22,6 +22,7 @@ public class Zone : MonoBehaviour, IInteractable
     void Awake()
     {
         verifyText.SetText(" ");
+        GoneCup.SetActive(false);
     }
 
     public void Interact()
@@ -54,6 +55,8 @@ public class Zone : MonoBehaviour, IInteractable
 
     IEnumerator ScoreOrder(Order currOrder)
     {
+        orderManager.GenerateOrder();
+
         CoffeeCup scoredCup = storedGoneCup.GetComponent<CoffeeCup>();
 
         if(scoredCup.MilkScore == currOrder.milkTemp)
@@ -82,7 +85,5 @@ public class Zone : MonoBehaviour, IInteractable
         GoneCup.SetActive(false);
         ps.Play();
         verifyText.SetText(" ");
-        orderManager.GenerateOrder();
-
     }
 }

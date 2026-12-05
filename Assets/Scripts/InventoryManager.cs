@@ -38,7 +38,7 @@ public class InventoryManager : MonoBehaviour
 
     }
 
-    public void AddItem(ItemSO itemToAdd, GameObject objectToAdd)
+    public bool AddItem(ItemSO itemToAdd, GameObject objectToAdd)
     {
         foreach(Slot slot in hotbarSlots)
         {
@@ -46,10 +46,10 @@ public class InventoryManager : MonoBehaviour
             {
                 slot.SetItem(itemToAdd);
                 slot.SetObject(objectToAdd);
-                return;
+                return true;
             }
         }
-
+        return false;
     }
 
     public void RemoveItems()
@@ -70,20 +70,28 @@ public class InventoryManager : MonoBehaviour
             Item item = lookedAtRenderer.GetComponent<Item>();
             if(item != null)
             {
-                AddItem(item.item, item.gameObject);
-                item.gameObject.SetActive(false);
-                EquipHandItem();
+                if(AddItem(item.item, item.gameObject))
+                {
+                    item.gameObject.SetActive(false);
+                    EquipHandItem();
+                } 
+                else
+                {
+                    Debug.Log("inventory full");
+                }
+                
             }
         }
     }
 
-    public void PickupPlacedItem(GameObject gameObject, ItemSO item)
+    public bool PickupPlacedItem(GameObject gameObject, ItemSO item)
     {
-        if(item != null)
+        if(item != null && AddItem(item, gameObject))
         {
-            AddItem(item, gameObject);
             EquipHandItem();
+            return true;
         }
+        return false;
     }
 
     private void DetectLookedItem()
