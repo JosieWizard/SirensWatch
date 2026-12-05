@@ -8,15 +8,7 @@ public class MinigameManager : MonoBehaviour
     public PlayerCamera cameraControl;
     public PlayerMovement movementControl;
 
-    void Update()
-    {
-        if(Input.GetKeyDown(KeyCode.X))
-        {
-            StartSyrupGame();
-        }
-    }
-
-    public void StartSteamingGame()
+    public void StartSteamingGame(EspressoMachine machine)
     {
         if(SteamingGame.activeInHierarchy)
         {
@@ -24,12 +16,13 @@ public class MinigameManager : MonoBehaviour
             UnlockCamera();
         } else
         {
+            SteamingGame.GetComponent<SteamingMinigame>().setMachine(machine);
             SteamingGame.SetActive(true);
             LockCamera();
         }
     }
 
-    public void StartSyrupGame()
+    public void StartSyrupGame(Station station)
     {
         if(SyrupGame.activeInHierarchy)
         {
@@ -37,6 +30,7 @@ public class MinigameManager : MonoBehaviour
             UnlockCamera();
         } else
         {
+            SyrupGame.GetComponent<SyrupMinigame>().setStation(station);
             SyrupGame.SetActive(true);
             LockCamera();
         }

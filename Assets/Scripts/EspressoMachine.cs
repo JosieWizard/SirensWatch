@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Timeline;
 
-public class EspressoMachine : MonoBehaviour
+public class EspressoMachine : MonoBehaviour, IInteractable
 {
     public InventoryManager Inventory;
     public MinigameManager Minigames;
@@ -23,10 +23,15 @@ public class EspressoMachine : MonoBehaviour
         MilkCup.SetActive(false);
     }
 
+    public void Interact()
+    {
+        PlaceCoffeeCup();
+    }
+
     public void PlaceCoffeeCup()
     {
 
-        if(EspressoCup.activeInHierarchy && !Minigames.EspressoGame.activeInHierarchy)
+        if(EspressoCup.activeInHierarchy && !Minigames.EspressoGame.activeInHierarchy && Inventory.getHeldItem() == null)
         {
             if(Input.GetMouseButtonDown(0))
             {
@@ -36,7 +41,7 @@ public class EspressoMachine : MonoBehaviour
                 return;
             }
         }
-        if(MilkCup.activeInHierarchy && !Minigames.EspressoGame.activeInHierarchy)
+        if(MilkCup.activeInHierarchy && !Minigames.SteamingGame.activeInHierarchy && Inventory.getHeldItem() == null)
         {
             if(Input.GetMouseButtonDown(1))
             {
@@ -47,27 +52,27 @@ public class EspressoMachine : MonoBehaviour
             }
         }
 
-        if(!EspressoCup.activeInHierarchy && !Minigames.EspressoGame.activeInHierarchy)
+        if(!EspressoCup.activeInHierarchy && !Minigames.EspressoGame.activeInHierarchy && Inventory.getHeldItem() != null)
         {
             if(Inventory.getHeldItem() == CoffeeCup && Input.GetMouseButtonDown(0))
             {
                 storedEspressoCup = Inventory.getHeldObject();
-                Debug.Log("Finding held item: "+Inventory.getHeldItem());
+
                 storedEspressoItem = Inventory.getHeldItem();
-                Debug.Log("stored: "+storedEspressoItem);
+
                 Inventory.PlaceEquippedItem();
                 EspressoCup.SetActive(true);
                 return;
             }
         }
-        if(!MilkCup.activeInHierarchy && !Minigames.EspressoGame.activeInHierarchy)
+        if(!MilkCup.activeInHierarchy && !Minigames.SteamingGame.activeInHierarchy && Inventory.getHeldItem() != null)
         {
             if(Inventory.getHeldItem() == CoffeeCup && Input.GetMouseButtonDown(1))
             {
                 storedMilkCup = Inventory.getHeldObject();
-                Debug.Log("Finding held item: "+Inventory.getHeldItem());
+
                 storedMilkItem = Inventory.getHeldItem();
-                Debug.Log("stored: "+storedMilkItem);
+
                 Inventory.PlaceEquippedItem();
                 MilkCup.SetActive(true);
                 return;
@@ -80,7 +85,8 @@ public class EspressoMachine : MonoBehaviour
         } 
         if(MilkCup.activeInHierarchy && Input.GetKeyDown(KeyCode.F))
         {
-            Minigames.StartSteamingGame();
+
+            Minigames.StartSteamingGame(this);
         }
 
     }
@@ -88,5 +94,10 @@ public class EspressoMachine : MonoBehaviour
     public GameObject getEspressoCup()
     {
         return storedEspressoCup;
+    }
+
+    public GameObject getSteamingCup()
+    {
+        return storedMilkCup;
     }
 }

@@ -7,7 +7,7 @@ public class InteractionManager : MonoBehaviour
     private Material originalMaterial;
     public Material highlightMaterial;
     public float pickupRange = 2f;
-    private EspressoMachine currentMachine;
+    private IInteractable currentMachine;
 
     void Update()
     {
@@ -17,22 +17,24 @@ public class InteractionManager : MonoBehaviour
 
     private void DetectLookedItem()
     {
-        if(lookedAtRenderer != null)
+
+        if (lookedAtRenderer != null)
         {
             lookedAtRenderer.material = originalMaterial;
             lookedAtRenderer = null;
             originalMaterial = null;
         }
+        currentMachine = null;
 
         Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
-        if(Physics.Raycast (ray, out RaycastHit hit, pickupRange))
+        if (Physics.Raycast(ray, out RaycastHit hit, pickupRange))
         {
-            EspressoMachine item = hit.collider.GetComponent<EspressoMachine>();
-            currentMachine = item;
-            if(item != null)
+
+            if (hit.collider.TryGetComponent(out IInteractable interactable))
             {
-                Renderer rend = item.GetComponent<Renderer>();
-                if(rend != null)
+                currentMachine = interactable;
+
+                if (hit.collider.TryGetComponent(out Renderer rend))
                 {
                     originalMaterial = rend.material;
                     rend.material = highlightMaterial;
@@ -47,7 +49,7 @@ public class InteractionManager : MonoBehaviour
         if(lookedAtRenderer != null && (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.F) 
         || Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1)))
         {
-            currentMachine.PlaceCoffeeCup();
+            currentMachine.Interact();
         }
     }
 }

@@ -65,7 +65,7 @@ public class InventoryManager : MonoBehaviour
 
     private void Pickup()
     {
-        if(lookedAtRenderer != null && Input.GetKeyDown(KeyCode.E))
+        if(lookedAtRenderer != null && Input.GetMouseButtonDown(0))
         {
             Item item = lookedAtRenderer.GetComponent<Item>();
             if(item != null)
