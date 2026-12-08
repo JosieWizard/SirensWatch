@@ -23,7 +23,7 @@ public class PlayerCamera : MonoBehaviour
         //Cursor.visible = false;
     }
 
-    private void Update()
+    private void LateUpdate()
     {
         float mouseX = Input.GetAxisRaw("Mouse X") * Time.deltaTime * Xsensitivity;
         float mouseY = Input.GetAxisRaw("Mouse Y") * Time.deltaTime * Ysensitivity;

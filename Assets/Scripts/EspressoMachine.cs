@@ -7,20 +7,24 @@ public class EspressoMachine : MonoBehaviour, IInteractable
     public InventoryManager Inventory;
     public MinigameManager Minigames;
 
-    public GameObject EspressoCup;
-    public GameObject MilkCup;
+    public Minigame minigame;
 
-    private GameObject storedEspressoCup;
-    private GameObject storedMilkCup;
-    private ItemSO storedEspressoItem;
-    private ItemSO storedMilkItem;
+    public GameObject Cup;
+
+    private GameObject storedCup;
+    private ItemSO storedItem;
 
     public ItemSO CoffeeCup;
 
+    private bool isSteamingGame = false;
+
     private void Awake()
     {
-        EspressoCup.SetActive(false);
-        MilkCup.SetActive(false);
+        Cup.SetActive(false);
+        if(minigame.GetComponent<SteamingMinigame>() != null)
+        {  
+           isSteamingGame = true; 
+        }
     }
 
     public void Interact()
@@ -31,80 +35,50 @@ public class EspressoMachine : MonoBehaviour, IInteractable
     public void PlaceCoffeeCup()
     {
 
-        if(EspressoCup.activeInHierarchy && !Minigames.EspressoGame.activeInHierarchy && Inventory.getHeldItem() == null)
+        if(Cup.activeInHierarchy && !minigame.gameObject.activeInHierarchy && Inventory.getHeldItem() == null)
         {
             if(Input.GetMouseButtonDown(0))
             {
                 Inventory.PlaceEquippedItem();
-                EspressoCup.SetActive(false);
-                Inventory.PickupPlacedItem(storedEspressoCup, storedEspressoItem);
+                Cup.SetActive(false);
+                Inventory.PickupPlacedItem(storedCup, storedItem);
 
-                storedEspressoCup = null;
-                storedEspressoItem = null;
-
-                return;
-            }
-        }
-        if(MilkCup.activeInHierarchy && !Minigames.SteamingGame.activeInHierarchy && Inventory.getHeldItem() == null)
-        {
-            if(Input.GetMouseButtonDown(1))
-            {
-                Inventory.PlaceEquippedItem();
-                MilkCup.SetActive(false);
-                Inventory.PickupPlacedItem(storedMilkCup, storedMilkItem);
-
-                Minigames.SteamingGame.GetComponent<SteamingMinigame>().ClearToggles();
+                storedCup = null;
+                storedItem = null;
 
                 return;
             }
         }
 
-        if(!EspressoCup.activeInHierarchy && !Minigames.EspressoGame.activeInHierarchy && Inventory.getHeldItem() != null)
+        if(!Cup.activeInHierarchy && !minigame.gameObject.activeInHierarchy && Inventory.getHeldItem() != null)
         {
             if(Inventory.getHeldItem() == CoffeeCup && Input.GetMouseButtonDown(0))
             {
-                storedEspressoCup = Inventory.getHeldObject();
+                if(isSteamingGame && Inventory.getHeldObject().GetComponent<CoffeeCup>().MilkScore > 0)
+                    return;
+                storedCup = Inventory.getHeldObject();
 
-                storedEspressoItem = Inventory.getHeldItem();
-
-                Inventory.PlaceEquippedItem();
-                EspressoCup.SetActive(true);
-                return;
-            }
-        }
-        if(!MilkCup.activeInHierarchy && !Minigames.SteamingGame.activeInHierarchy && Inventory.getHeldItem() != null && Inventory.getHeldObject().GetComponent<CoffeeCup>().MilkScore == 0)
-        {
-            if(Inventory.getHeldItem() == CoffeeCup && Input.GetMouseButtonDown(1))
-            {
-                storedMilkCup = Inventory.getHeldObject();
-
-                storedMilkItem = Inventory.getHeldItem();
+                storedItem = Inventory.getHeldItem();
 
                 Inventory.PlaceEquippedItem();
-                MilkCup.SetActive(true);
+                Cup.SetActive(true);
                 return;
             }
         }
 
-        if(EspressoCup.activeInHierarchy && Input.GetKeyDown(KeyCode.E))
+        if(Cup.activeInHierarchy && Input.GetKeyDown(KeyCode.E))
         {
-            Minigames.StartEspressoGame(this);
+            Minigames.ToggleMinigame(minigame, this);
         } 
-        if(MilkCup.activeInHierarchy && Input.GetKeyDown(KeyCode.F))
-        {
-
-            Minigames.StartSteamingGame(this);
-        }
-
     }
 
     public GameObject getEspressoCup()
     {
-        return storedEspressoCup;
+        return storedCup;
     }
 
     public GameObject getSteamingCup()
     {
-        return storedMilkCup;
+        return storedCup;
     }
 }

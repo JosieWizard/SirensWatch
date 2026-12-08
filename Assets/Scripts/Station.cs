@@ -5,6 +5,8 @@ public class Station : MonoBehaviour, IInteractable
     public InventoryManager Inventory;
     public MinigameManager Minigames;
 
+    public Minigame minigame;
+
     public GameObject SyrupCup;
 
     private GameObject storedSyrupCup;
@@ -55,7 +57,7 @@ public class Station : MonoBehaviour, IInteractable
 
         if(SyrupCup.activeInHierarchy && Input.GetKeyDown(KeyCode.E))
         {
-            Minigames.StartSyrupGame(this);
+            Minigames.ToggleMinigame(minigame, this);
         } 
 
     }

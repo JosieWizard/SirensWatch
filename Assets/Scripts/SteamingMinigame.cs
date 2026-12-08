@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class SteamingMinigame : MonoBehaviour
+public class SteamingMinigame : Minigame
 {
     EspressoMachine espressoMachine;
 
@@ -13,9 +13,14 @@ public class SteamingMinigame : MonoBehaviour
     private GameObject CoffeeObj;
     private CoffeeCup currCup;
 
-    public void setMachine(EspressoMachine target)
+    public override void SetTarget(IInteractable target)
     {
-        espressoMachine = target;
+        espressoMachine = (EspressoMachine)target;
+    }
+
+    public override void OnMinigameClosed()
+    {
+        ClearToggles();
     }
 
     void Awake()
@@ -55,5 +60,4 @@ public class SteamingMinigame : MonoBehaviour
             toggle.isOn = false;
         }
     }
-
 }

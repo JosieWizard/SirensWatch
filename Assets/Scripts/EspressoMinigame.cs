@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class EspressoMinigame : MonoBehaviour
+public class EspressoMinigame : Minigame
 {
 
     public TextMeshProUGUI currShotText;
@@ -12,12 +12,12 @@ public class EspressoMinigame : MonoBehaviour
     {
         GameObject CoffeeObj = espressoMachine.getEspressoCup();
         CoffeeCup currCup = CoffeeObj.GetComponent<CoffeeCup>();
-        currShotText.SetText("Shot Total: "+currCup.ShotTotal);
+        currShotText.SetText(currCup.ShotTotal.ToString());
     }
 
-    public void setMachine(EspressoMachine target)
+    public override void SetTarget(IInteractable target)
     {
-        espressoMachine = target;
+        espressoMachine = (EspressoMachine)target;
     }
 
     public void onOneShot()

@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-public class SyrupMinigame : MonoBehaviour
+public class SyrupMinigame : Minigame
 {
     Station syrupBar;
     public TextMeshProUGUI currSyrupText;
@@ -13,15 +13,15 @@ public class SyrupMinigame : MonoBehaviour
         currSyrupText.SetText("Pump Total: "+currCup.SyrupTotal);
     }
 
-    public void setStation(Station target)
-    {
-        syrupBar = target;
-    }
-
     public void onPumpSyrup()
     {
         GameObject CoffeeObj = syrupBar.getSyrupCup();
         CoffeeCup currCup = CoffeeObj.GetComponent<CoffeeCup>();
         currCup.SyrupTotal += 1f;
+    }
+
+    public override void SetTarget(IInteractable target)
+    {
+        syrupBar = (Station)target;
     }
 }

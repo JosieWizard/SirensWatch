@@ -8,46 +8,25 @@ public class MinigameManager : MonoBehaviour
     public PlayerCamera cameraControl;
     public PlayerMovement movementControl;
 
-    public void StartSteamingGame(EspressoMachine machine)
-    {
-        if(SteamingGame.activeInHierarchy)
+    public void ToggleMinigame(Minigame game, IInteractable target)
+{
+        if (game == null)
         {
-            SteamingGame.SetActive(false);
-            UnlockCamera();
-        } else
-        {
-            SteamingGame.GetComponent<SteamingMinigame>().setMachine(machine);
-            SteamingGame.SetActive(true);
-            LockCamera();
+            Debug.LogError("No minigame is assigned.");
+            return;
         }
-    }
 
-    public void StartSyrupGame(Station station)
-    {
-        if(SyrupGame.activeInHierarchy)
+        if (game.gameObject.activeInHierarchy)
         {
-            SyrupGame.SetActive(false);
+            game.OnMinigameClosed();
+            game.gameObject.SetActive(false);
             UnlockCamera();
-        } else
-        {
-            SyrupGame.GetComponent<SyrupMinigame>().setStation(station);
-            SyrupGame.SetActive(true);
-            LockCamera();
+            return;
         }
-    }
 
-    public void StartEspressoGame(EspressoMachine machine)
-    {
-        if(EspressoGame.activeInHierarchy)
-        {
-            EspressoGame.SetActive(false);
-            UnlockCamera();
-        } else
-        {
-            EspressoGame.SetActive(true);
-            EspressoGame.GetComponent<EspressoMinigame>().setMachine(machine);
-            LockCamera();
-        }
+        game.SetTarget(target);
+        game.gameObject.SetActive(true);
+        LockCamera();
     }
 
     public void UnlockCamera()
