@@ -9,16 +9,6 @@ public class Hoverer : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     public string normalText;
     public string hoverText;
 
-    public void OnMouseEnter()
-    {
-        
-    }
-
-    public void OnMouseExit()
-    {
-        
-    }
-
     public void OnPointerEnter(PointerEventData eventData)
     {
         text.SetText(hoverText);

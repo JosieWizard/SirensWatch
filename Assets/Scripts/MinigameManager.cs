@@ -1,4 +1,3 @@
-using Mono.Cecil;
 using UnityEngine;
 
 public class MinigameManager : MonoBehaviour
@@ -9,8 +8,20 @@ public class MinigameManager : MonoBehaviour
     public PlayerCamera cameraControl;
     public PlayerMovement movementControl;
 
+    public bool IsMinigameOpen => currentGame != null && currentGame.gameObject.activeInHierarchy;
+
+    private Minigame currentGame;
+
+    public void CloseCurrentMinigame()
+    {
+        currentGame.OnMinigameClosed();
+        currentGame.gameObject.SetActive(false);
+        currentGame = null;
+        UnlockCamera();
+    }
+
     public void ToggleMinigame(Minigame game, IInteractable target)
-{
+    {
         if (game == null)
         {
             Debug.LogError("No minigame is assigned.");
@@ -21,6 +32,7 @@ public class MinigameManager : MonoBehaviour
         {
             game.OnMinigameClosed();
             game.gameObject.SetActive(false);
+            currentGame = null;
             UnlockCamera();
             return;
         }
@@ -30,6 +42,7 @@ public class MinigameManager : MonoBehaviour
             return;
         }
         
+        currentGame = game;
         game.SetTarget(target);
         game.gameObject.SetActive(true);
         LockCamera();
@@ -49,5 +62,12 @@ public class MinigameManager : MonoBehaviour
         Cursor.visible = true;
         cameraControl.enabled = false;
         movementControl.enabled = false;
+    }
+
+    public Minigame getCurrentGame()
+    {
+        if(currentGame == null)
+            return null;
+        return currentGame;
     }
 }

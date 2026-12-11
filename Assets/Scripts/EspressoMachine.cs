@@ -18,6 +18,13 @@ public class EspressoMachine : MonoBehaviour, IInteractable
 
     private bool isSteamingGame = false;
 
+    private AudioSource audioSource;
+    public AudioClip placeSfx;
+    public AudioClip pickupSfx;
+    public AudioClip specialSfx;
+
+    //private bool isGameOn = false;
+
     private void Awake()
     {
         Cup.SetActive(false);
@@ -25,6 +32,7 @@ public class EspressoMachine : MonoBehaviour, IInteractable
         {  
            isSteamingGame = true; 
         }
+        audioSource = GetComponent<AudioSource>();
     }
 
     public void Interact()
@@ -40,6 +48,7 @@ public class EspressoMachine : MonoBehaviour, IInteractable
             if(Input.GetMouseButtonDown(0))
             {
                 Inventory.PlaceEquippedItem();
+                audioSource.PlayOneShot(pickupSfx);
                 Cup.SetActive(false);
                 Inventory.PickupPlacedItem(storedCup, storedItem);
 
@@ -61,6 +70,7 @@ public class EspressoMachine : MonoBehaviour, IInteractable
                 storedItem = Inventory.getHeldItem();
 
                 Inventory.PlaceEquippedItem();
+                audioSource.PlayOneShot(placeSfx);
                 Cup.SetActive(true);
                 return;
             }
@@ -70,6 +80,11 @@ public class EspressoMachine : MonoBehaviour, IInteractable
         {
             Minigames.ToggleMinigame(minigame, this);
         } 
+    }
+
+    public void playSpecialSound()
+    {
+        audioSource.PlayOneShot(specialSfx);
     }
 
     public GameObject getEspressoCup()

@@ -4,6 +4,7 @@ public class Tutorial : MonoBehaviour
 {
 
     public GameObject TutorialMenu;
+    public AudioSource bgMusic;
 
     void Awake()
     {
@@ -17,6 +18,7 @@ public class Tutorial : MonoBehaviour
         Time.timeScale = 1;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        bgMusic.Play();
         TutorialMenu.SetActive(false);
     }
 }

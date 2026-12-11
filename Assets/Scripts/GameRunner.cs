@@ -11,9 +11,14 @@ public class GameRunner : MonoBehaviour
     public TextMeshProUGUI winText;
     public Image bg;
 
+    public AudioSource bgMusic;
+    public AudioClip endMusic;
+
+    private bool gameEnd;
+
     void Update()
     {
-        if(!timer.timerIsRunning)
+        if(!timer.timerIsRunning && !gameEnd)
         {
             EndGame();
         }
@@ -21,9 +26,15 @@ public class GameRunner : MonoBehaviour
 
     public void EndGame()
     {
+        gameEnd = true;
+        bgMusic.clip = endMusic;
+        bgMusic.loop = true;
+        bgMusic.Play();
+
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         Time.timeScale = 0;
+        
         winScreen.SetActive(true);
         if(om.getCurrentScore() >= 1000)
         {

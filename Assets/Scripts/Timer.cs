@@ -21,7 +21,6 @@ public class Timer : MonoBehaviour
                 timeRemaining = 0;
                 timerIsRunning = false;
                 DisplayTime(timeRemaining);
-                OnTimerEnd();
             }
         }
     }
@@ -36,11 +35,7 @@ public class Timer : MonoBehaviour
         float minutes = Mathf.FloorToInt(timeToDisplay / 60);
         float seconds = Mathf.FloorToInt(timeToDisplay % 60);
 
-        timerText.SetText("Time Remaining: "+minutes+":"+seconds);
-    }
-
-    private void OnTimerEnd()
-    {
-        Debug.Log("loud buzzer");
+        string time = string.Format("{0:00}:{1:00}", minutes, seconds);
+        timerText.SetText("Time Remaining: "+time);
     }
 }

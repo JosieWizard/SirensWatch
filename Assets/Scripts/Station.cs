@@ -14,9 +14,15 @@ public class Station : MonoBehaviour, IInteractable
 
     public ItemSO CoffeeCup;
 
+    private AudioSource audioSource;
+    public AudioClip placeSfx;
+    public AudioClip pickupSfx;
+    public AudioClip specialSfx;
+
     private void Awake()
     {
         SyrupCup.SetActive(false);
+        audioSource = GetComponent<AudioSource>();
     }
 
     public GameObject getSyrupCup()
@@ -38,6 +44,7 @@ public class Station : MonoBehaviour, IInteractable
             {
                 Inventory.PlaceEquippedItem();
                 SyrupCup.SetActive(false);
+                audioSource.PlayOneShot(pickupSfx);
                 Inventory.PickupPlacedItem(storedSyrupCup, storedSyrupItem);
                 return;
             }
@@ -50,6 +57,7 @@ public class Station : MonoBehaviour, IInteractable
                 storedSyrupCup = Inventory.getHeldObject();
                 storedSyrupItem = Inventory.getHeldItem();
                 Inventory.PlaceEquippedItem();
+                audioSource.PlayOneShot(placeSfx);
                 SyrupCup.SetActive(true);
                 return;
             }
@@ -60,6 +68,11 @@ public class Station : MonoBehaviour, IInteractable
             Minigames.ToggleMinigame(minigame, this);
         } 
 
+    }
+
+    public void playSpecialSound()
+    {
+        audioSource.PlayOneShot(specialSfx);
     }
 
     public GameObject getHeldCup()

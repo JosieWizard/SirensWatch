@@ -22,6 +22,9 @@ public class InventoryManager : MonoBehaviour
     public Transform hand;
     private GameObject currentHandItem;
 
+    public AudioSource voiceInUrHead;
+    public AudioClip pickupSound;
+
     private void Awake()
     {
         hotbarSlots.AddRange(inventorySlotParent.GetComponentsInChildren<Slot>());
@@ -73,6 +76,7 @@ public class InventoryManager : MonoBehaviour
                 if(AddItem(item.item, item.gameObject))
                 {
                     item.gameObject.SetActive(false);
+                    voiceInUrHead.PlayOneShot(pickupSound);
                     EquipHandItem();
                 } 
                 else

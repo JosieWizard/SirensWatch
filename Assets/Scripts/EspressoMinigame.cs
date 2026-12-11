@@ -25,6 +25,7 @@ public class EspressoMinigame : Minigame
         GameObject CoffeeObj = espressoMachine.getEspressoCup();
         CoffeeCup currCup = CoffeeObj.GetComponent<CoffeeCup>();
         currCup.ShotTotal += 1f;
+        espressoMachine.playSpecialSound();
     }
 
     public void onTwoShot()
@@ -32,6 +33,7 @@ public class EspressoMinigame : Minigame
         GameObject CoffeeObj = espressoMachine.getEspressoCup();
         CoffeeCup currCup = CoffeeObj.GetComponent<CoffeeCup>();
         currCup.ShotTotal += 2f;
+        espressoMachine.playSpecialSound();
     }
 
     public void onThreeShot()
@@ -39,5 +41,6 @@ public class EspressoMinigame : Minigame
         GameObject CoffeeObj = espressoMachine.getEspressoCup();
         CoffeeCup currCup = CoffeeObj.GetComponent<CoffeeCup>();
         currCup.ShotTotal += 3f;
+        espressoMachine.playSpecialSound();
     }
 }

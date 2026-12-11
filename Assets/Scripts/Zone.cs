@@ -19,10 +19,19 @@ public class Zone : MonoBehaviour, IInteractable
 
     public TextMeshProUGUI verifyText;
 
+    private AudioSource audioSource;
+    public AudioClip placeSfx;
+    public AudioClip specialSfx;
+
+    public AudioClip comboOne;
+    public AudioClip comboTwo;
+    public AudioClip comboThree;
+
     void Awake()
     {
         verifyText.SetText(" ");
         GoneCup.SetActive(false);
+        audioSource = GetComponent<AudioSource>();
     }
 
     public void Interact()
@@ -40,6 +49,7 @@ public class Zone : MonoBehaviour, IInteractable
                 storedGoneCup = Inventory.getHeldObject();
                 storedGoneItem = Inventory.getHeldItem();
                 Inventory.PlaceEquippedItem();
+                audioSource.PlayOneShot(placeSfx);
                 GoneCup.SetActive(true);
 
                 if(orderManager.getCurrentOrder() != null)
@@ -57,10 +67,14 @@ public class Zone : MonoBehaviour, IInteractable
     {
         orderManager.GenerateOrder();
 
+        int comboScore = 0;
+
         CoffeeCup scoredCup = storedGoneCup.GetComponent<CoffeeCup>();
 
         if(scoredCup.MilkScore == currOrder.milkTemp)
         {
+            comboScore++;
+            playCombo(comboScore);
             verifyText.SetText("+100: Correct Milk");
             orderManager.addScore(100);
             yield return new WaitForSeconds(2f);
@@ -68,6 +82,8 @@ public class Zone : MonoBehaviour, IInteractable
 
         if(scoredCup.ShotTotal == currOrder.shotAmnt)
         {
+            comboScore++;
+            playCombo(comboScore);
             verifyText.SetText("+100: Correct Shots");
             orderManager.addScore(100);
             yield return new WaitForSeconds(2f);
@@ -75,6 +91,8 @@ public class Zone : MonoBehaviour, IInteractable
 
         if(scoredCup.SyrupTotal == currOrder.syrupAmnt)
         {
+            comboScore++;
+            playCombo(comboScore);
             verifyText.SetText("+100: Correct Syrup");
             orderManager.addScore(100);
         }
@@ -83,8 +101,25 @@ public class Zone : MonoBehaviour, IInteractable
 
         ps.Clear();
         GoneCup.SetActive(false);
+        audioSource.PlayOneShot(specialSfx);
         ps.Play();
         verifyText.SetText(" ");
+    }
+
+    public void playCombo(int i)
+    {
+        if(i == 1)
+        {
+            audioSource.PlayOneShot(comboOne);
+        }
+        if (i == 2)
+        {
+            audioSource.PlayOneShot(comboTwo);
+        }
+        if(i == 3)
+        {
+            audioSource.PlayOneShot(comboThree);
+        }
     }
 
     public GameObject getHeldCup()

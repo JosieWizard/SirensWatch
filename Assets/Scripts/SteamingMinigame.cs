@@ -45,6 +45,7 @@ public class SteamingMinigame : Minigame
         if(isOn)
         {
             currCup.MilkScore += thisToggle.GetComponent<SteamingInfo>().amount;
+            espressoMachine.playSpecialSound();
         } 
         else if(currCup != null)
         {

@@ -1,3 +1,4 @@
+using NUnit.Framework;
 using UnityEngine;
 
 public class InteractionManager : MonoBehaviour
@@ -8,6 +9,8 @@ public class InteractionManager : MonoBehaviour
     public Material highlightMaterial;
     public float pickupRange = 2f;
     private IInteractable currentMachine;
+
+    public MinigameManager minigameManager;
 
     void Update()
     {
@@ -46,8 +49,23 @@ public class InteractionManager : MonoBehaviour
 
     private void HandleInteraction()
     {
-        if(lookedAtRenderer != null && (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.F) 
-        || Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1)))
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            if (minigameManager.IsMinigameOpen)
+            {
+                minigameManager.CloseCurrentMinigame();
+                return;
+            }
+
+            if (lookedAtRenderer != null)
+            {
+                currentMachine.Interact();
+            }
+
+            return;
+        }
+
+        if (lookedAtRenderer != null && Input.GetMouseButtonDown(0))
         {
             currentMachine.Interact();
         }

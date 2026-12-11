@@ -38,6 +38,16 @@ public class Customer : MonoBehaviour
         }
 
         float normalizedSpeed = Mathf.InverseLerp(0f, agent.speed, agent.velocity.magnitude);
-        //animator.SetFloat("speed", normalizedSpeed);
+        if(normalizedSpeed > 0.1f)
+        {
+            animator.SetBool("Walk", true);
+            animator.SetBool("Stop", false);
+        } 
+        else
+        {
+            animator.SetBool("Walk", false);
+            animator.SetBool("Stop", true);
+        }
+        
     }
 }
