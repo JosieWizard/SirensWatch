@@ -61,4 +61,9 @@ public class Station : MonoBehaviour, IInteractable
         } 
 
     }
+
+    public GameObject getHeldCup()
+    {
+        return storedSyrupCup;
+    }
 }

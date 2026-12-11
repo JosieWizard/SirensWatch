@@ -37,7 +37,7 @@ public class SteamingMinigame : Minigame
     {
         CoffeeObj = espressoMachine.getSteamingCup();
         currCup = CoffeeObj.GetComponent<CoffeeCup>();
-        currentTemp.SetText("Curent Temp: "+currCup.MilkScore);
+        currentTemp.SetText(currCup.MilkScore.ToString());
     }
 
     public void OnToggleChanged(bool isOn, Toggle thisToggle)

@@ -81,4 +81,9 @@ public class EspressoMachine : MonoBehaviour, IInteractable
     {
         return storedCup;
     }
+
+    public GameObject getHeldCup()
+    {
+        return storedCup;
+    }
 }

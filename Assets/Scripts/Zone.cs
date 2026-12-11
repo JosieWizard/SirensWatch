@@ -86,4 +86,9 @@ public class Zone : MonoBehaviour, IInteractable
         ps.Play();
         verifyText.SetText(" ");
     }
+
+    public GameObject getHeldCup()
+    {
+        return storedGoneCup;
+    }
 }

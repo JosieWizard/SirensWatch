@@ -1,3 +1,4 @@
+using Mono.Cecil;
 using UnityEngine;
 
 public class MinigameManager : MonoBehaviour
@@ -24,6 +25,11 @@ public class MinigameManager : MonoBehaviour
             return;
         }
 
+        if(game.gameObject == SteamingGame && target.getHeldCup().GetComponent<CoffeeCup>().MilkScore != 0)
+        {
+            return;
+        }
+        
         game.SetTarget(target);
         game.gameObject.SetActive(true);
         LockCamera();
