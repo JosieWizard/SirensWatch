@@ -6533,9 +6533,9 @@ MonoBehaviour:
   verifyText: {fileID: 1710575499}
   placeSfx: {fileID: 8300000, guid: a32c3f72fa573e14982e71f32766c5fe, type: 3}
   specialSfx: {fileID: 8300000, guid: ffb95f1d0445af34f8d237121257c70b, type: 3}
-  comboOne: {fileID: 8300000, guid: 70a97737ec2bed1449c548e6c13176b1, type: 3}
-  comboTwo: {fileID: 8300000, guid: 1ef9c06e3076588419e915f289d5b606, type: 3}
-  comboThree: {fileID: 8300000, guid: dced33cf99d2c0645809587adae1644b, type: 3}
+  comboOne: {fileID: 8300000, guid: b6253111b91a74e4793571e6dee7aa49, type: 3}
+  comboTwo: {fileID: 8300000, guid: e8c6b11b0f997fd47a882e7b8092a332, type: 3}
+  comboThree: {fileID: 8300000, guid: 4b38558fdd4efe944a3c725ae98ecb41, type: 3}
 --- !u!65 &513885944
 BoxCollider:
   m_ObjectHideFlags: 0
